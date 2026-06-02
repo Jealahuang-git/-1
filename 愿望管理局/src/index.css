@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-brand-bg: #050505;
+  --color-brand-mint: #00FF9C;
+  --color-brand-purple: #9D4EDD;
+  --color-brand-red: #FF4D4D;
+  --color-brand-secondary: #888888;
+  --color-brand-dark: #0a0a0a;
+  --color-brand-panel: #0d0d0e;
+  --color-brand-border: #222222;
+}
+
+@layer utilities {
+  /* CRT Scanline & grid overlay */
+  .crt-bg::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.05), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.05));
+    z-index: 99;
+    background-size: 100% 4px, 6px 100%;
+    pointer-events: none;
+  }
+
+  .crt-flicker {
+    animation: crt-flicker-anim 0.15s infinite;
+  }
+
+  @keyframes crt-flicker-anim {
+    0% { opacity: 0.992; }
+    50% { opacity: 1.0; }
+    100% { opacity: 0.994; }
+  }
+
+  /* Futuristic Glowing matched with elegant theme colors */
+  .glow-mint {
+    box-shadow: 0 0 15px rgba(0, 255, 156, 0.15);
+  }
+  .glow-purple {
+    box-shadow: 0 0 15px rgba(157, 78, 221, 0.15);
+  }
+  .glow-red {
+    box-shadow: 0 0 15px rgba(255, 77, 77, 0.15);
+  }
+
+  /* Matrix backdrop */
+  .terminal-grid {
+    background-size: 40px 40px;
+    background-image: 
+      linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 0px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00FF9C;
+}
+
+/* Bulletproof Fullscreen Layout Resets */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background-color: #050505;
+}
+
+/* Custom terminal operating animations */
+@keyframes terminal-cursor-blink {
+  0%, 49% { opacity: 0; }
+  50%, 100% { opacity: 1; }
+}
+.terminal-tick-blink {
+  animation: terminal-cursor-blink 1s infinite;
+}
+
+@keyframes hud-time-pulse-anim {
+  0%, 90%, 100% { opacity: 1; filter: brightness(1); }
+  92%, 98% { opacity: 0.75; filter: brightness(1.2); }
+  94% { opacity: 0.95; }
+}
+.hud-time-pulse {
+  animation: hud-time-pulse-anim 4s infinite;
+}
+
+@keyframes border-pulse-anim {
+  0%, 100% { border-color: rgba(34, 34, 34, 1); }
+  50% { border-color: rgba(157, 78, 221, 0.35); }
+}
+.border-pulse {
+  animation: border-pulse-anim 6s infinite ease-in-out;
+}
+
+@keyframes border-pulse-mint-anim {
+  0%, 100% { border-color: rgba(34, 34, 34, 1); }
+  50% { border-color: rgba(0, 255, 156, 0.35); }
+}
+.border-pulse-mint {
+  animation: border-pulse-mint-anim 8s infinite ease-in-out;
+}
+
+@keyframes progress-flow-anim {
+  0% { background-position: 0 0; }
+  100% { background-position: 30px 0; }
+}
+.progress-flow {
+  background-size: 30px 30px;
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.08) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.08) 75%,
+    transparent 75%,
+    transparent
+  );
+  animation: progress-flow-anim 1.5s linear infinite;
+}
+
+@keyframes text-glitch-slow-anim {
+  0%, 95%, 100% { transform: skew(0deg) scale(1); filter: hue-rotate(0deg); }
+  96% { transform: skew(1.5deg) scale(1.02); filter: hue-rotate(90deg) brightness(1.1); }
+  97% { transform: skew(-1deg) scale(0.99); filter: hue-rotate(-60deg) brightness(1.1); }
+  98% { transform: skew(0deg) scale(1); filter: hue-rotate(0deg); }
+}
+.text-glitch-slow {
+  animation: text-glitch-slow-anim 10s infinite;
+  display: inline-block;
+}
+
+/* Status light breathing */
+@keyframes status-breath-anim {
+  0%, 100% { opacity: 0.5; filter: brightness(0.85); }
+  50% { opacity: 1; filter: brightness(1.35) drop-shadow(0 0 3px currentColor); }
+}
+.status-breath {
+  animation: status-breath-anim 2.2s infinite ease-in-out;
+}
+
+/* Localized vertical scanning sweep */
+@keyframes scan-line-sweep-anim {
+  0% { transform: translateY(-110%); opacity: 0; }
+  5% { opacity: 0.25; }
+  15% { opacity: 0.25; }
+  25% { transform: translateY(110%); opacity: 0; }
+  100% { transform: translateY(110%); opacity: 0; }
+}
+.scan-line-sweep {
+  position: relative;
+  overflow: hidden;
+}
+.scan-line-sweep::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(to right, transparent, rgba(0, 255, 156, 0.4), transparent);
+  box-shadow: 0 0 6px rgba(0, 255, 156, 0.5);
+  animation: scan-line-sweep-anim 8s infinite linear;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Alternate scanline in purple */
+@keyframes scan-line-sweep-purple-anim {
+  0% { transform: translateY(-110%); opacity: 0; }
+  10% { transform: translateY(-110%); opacity: 0; }
+  15% { opacity: 0.25; }
+  22% { opacity: 0.25; }
+  30% { transform: translateY(110%); opacity: 0; }
+  100% { transform: translateY(110%); opacity: 0; }
+}
+.scan-line-sweep-purple {
+  position: relative;
+  overflow: hidden;
+}
+.scan-line-sweep-purple::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(to right, transparent, rgba(157, 78, 221, 0.4), transparent);
+  box-shadow: 0 0 6px rgba(157, 78, 221, 0.5);
+  animation: scan-line-sweep-purple-anim 7.5s infinite linear;
+  pointer-events: none;
+  z-index: 5;
+}
+
+@keyframes border-pulse-red-anim {
+  0%, 100% { border-color: rgba(34, 34, 34, 1); }
+  50% { border-color: rgba(255, 77, 77, 0.35); }
+}
+.border-pulse-red {
+  animation: border-pulse-red-anim 4.5s infinite ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal-tick-blink,
+  .hud-time-pulse,
+  .border-pulse,
+  .border-pulse-mint,
+  .border-pulse-red,
+  .progress-flow,
+  .text-glitch-slow,
+  .status-breath,
+  .scan-line-sweep,
+  .scan-line-sweep-purple {
+    animation: none !important;
+    transition: none !important;
+  }
+}

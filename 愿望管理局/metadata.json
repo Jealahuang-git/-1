@@ -1,0 +1,6 @@
+{
+  "name": "愿望管理局",
+  "description": "结课展览互动叙事网页作品。玩家扮演愿望管理局的实习审核员进行决策，在批准、拒绝、修定中权衡幸福度、秩序级、风险三大指标，并配有WAS Core-9智能问答终端。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
